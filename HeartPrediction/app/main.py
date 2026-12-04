@@ -9,9 +9,25 @@ import seaborn as sns
 import matplotlib.pyplot as plt
 import numpy as np
 from flask import Flask, render_template, request, url_for, flash, redirect
+from werkzeug.exceptions import HTTPException
 
 app = Flask(__name__)
 app.config['SECRET_KEY'] = 'harsh004'
+
+
+@app.errorhandler(HTTPException)
+def handle_http_error(error):
+    status_code = error.code or 500
+    is_server_error = status_code >= 500
+    return render_template(
+        'error.html',
+        error_code=status_code,
+        error_title='Something went wrong' if is_server_error else error.name,
+        error_message=(
+            'The server could not complete your request. Please try again later.'
+            if is_server_error else error.description
+        ),
+    ), status_code
 
 
 @app.route('/')
@@ -37,8 +53,9 @@ def predict():
         st_depr = request.form['st_depression']
         st_slope = request.form.get('st_slope')
         print(age, sex, cpt, r_ecg, mhr, st_depr, st_slope)
-        passed_data = svm(age, sex, cpt, r_ecg, mhr, st_depr, st_slope)
-        return render_template('predict.html', condition=passed_data)
+        passed_data, accuracy = svm(age, sex, cpt, r_ecg, mhr, st_depr, st_slope)
+        return render_template(
+            'predict.html', condition=passed_data, accuracy=accuracy)
     
     return render_template('predict.html')
 
@@ -72,6 +89,8 @@ def svm(a, s, c, r, m, sd, ss):
 
     clf = SVC(kernel='linear') 
     clf.fit(X_train, y_train)
+    test_predictions = clf.predict(X_test)
+    accuracy = metrics.accuracy_score(y_test, test_predictions) * 100
     
     # i= 247
     
@@ -94,5 +113,5 @@ def svm(a, s, c, r, m, sd, ss):
     # print(f"Accuracy: {accuracy}")
     pred = y_pred[0]
     print(pred)
-    return str(pred)
+    return str(pred), accuracy
     # xg boost try

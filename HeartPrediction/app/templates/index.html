@@ -1,5 +1,15 @@
 {% extends "base.html" %}
-    {% block content %}
-    <h1>{% block title %} Welcome to beat {% endblock %}</h1>
-    <p>Choose any of the services from the navbar</p>
-    {% endblock %}
+{% block title %}Welcome | Beat{% endblock %}
+{% block content %}
+<section class="hero-panel">
+  <p class="eyebrow">A LITTLE MORE IN TUNE WITH YOUR HEART</p>
+  <h1>Welcome to <span>beat</span></h1>
+  <p class="hero-copy">
+    Explore a simple heart-health screening demo powered by a machine-learning model.
+  </p>
+  <a class="button button-primary" href="{{ url_for('predict') }}">Open Beat watch</a>
+  <p class="supporting-note">
+    For learning and information only. This tool cannot diagnose a medical condition.
+  </p>
+</section>
+{% endblock %}

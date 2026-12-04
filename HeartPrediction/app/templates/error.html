@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}{{ error_title }} | Beat{% endblock %}
+{% block content %}
+<section class="error-panel">
+  <p class="error-code">{{ error_code }}</p>
+  <p class="eyebrow">A SMALL DETOUR</p>
+  <h1>{{ error_title }}</h1>
+  <p class="error-copy">{{ error_message }}</p>
+  <div class="error-actions">
+    <a class="button button-primary" href="{{ url_for('index') }}">Back to home</a>
+    <a class="button button-secondary" href="{{ url_for('predict') }}">Try Beat watch</a>
+  </div>
+</section>
+{% endblock %}
