@@ -14,6 +14,10 @@ This repository contains a small Flask application and companion machine-learnin
 
 The interface presents class `1` as a possible heart-disease result and class `0` as no detected heart-disease result. These are classifier labels, not a medical diagnosis.
 
+## Screenshot
+
+![Beat home page](HeartPrediction/screenshots/home.png)
+
 ## Repository layout
 
 ```text
