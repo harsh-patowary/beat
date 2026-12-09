@@ -1,11 +1,15 @@
 
+name: beat
+
 services:
-  heart-prediction:
+  beat:
+    image: beat:latest
+
     build:
       context: .
       dockerfile: Dockerfile
 
-    container_name: heart-prediction
+    container_name: beat
 
     restart: unless-stopped
 
@@ -18,3 +22,4 @@ services:
 networks:
   web:
     external: true
+
