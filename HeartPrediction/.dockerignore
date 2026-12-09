@@ -1,0 +1,10 @@
+
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.git/
+.env
+.ipynb_checkpoints/
+notebook.ipynb
+screenshots/

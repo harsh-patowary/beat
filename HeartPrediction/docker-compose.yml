@@ -1,0 +1,20 @@
+
+services:
+  heart-prediction:
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    container_name: heart-prediction
+
+    restart: unless-stopped
+
+    env_file:
+      - .env
+
+    networks:
+      - web
+
+networks:
+  web:
+    external: true
